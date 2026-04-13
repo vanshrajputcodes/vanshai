@@ -1,6 +1,6 @@
 ChatWithVansh – What This Project Really Is
 
-Live Project: https://chatwithvansh.hackthefuture.in
+Live Project: https://ai.vanshrajput.in
 
 This project didn’t start as a “chatbot idea”.
 It started with a simple question: “Can I build an AI that actually talks like us?”
