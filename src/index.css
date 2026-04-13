@@ -1,0 +1,595 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3.9%;
+    --primary: 0 0% 9%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+    --accent: 0 0% 96.1%;
+    --accent-foreground: 0 0% 9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 0 0% 3.9%;
+    --radius: 0.5rem;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+
+    /* Instagram DM Chat Colors */
+    --chat-bg: 0 0% 0%;
+    --chat-header: 0 0% 0%;
+    --chat-surface: 0 0% 15%;
+    --chat-border: 0 0% 20%;
+    --chat-text: 0 0% 100%;
+    --chat-text-secondary: 0 0% 55%;
+    --chat-bubble-user: 214 100% 50%;
+    --chat-bubble-bot: 0 0% 15%;
+    --chat-accent: 214 100% 50%;
+  }
+
+  .dark {
+    --background: 0 0% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 9%;
+    --secondary: 0 0% 14.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 14.9%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent: 0 0% 14.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 14.9%;
+    --input: 0 0% 14.9%;
+    --ring: 0 0% 83.1%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+  /* ELITE GAMIFIED THEME - Premium Cyber-Neon Professional Aesthetic */
+  .theme-gamified {
+    /* Core palette - Deep space with electric accents */
+    --background: 230 25% 5%;
+    --foreground: 220 20% 95%;
+    --card: 230 25% 8%;
+    --card-foreground: 220 20% 95%;
+    --popover: 230 25% 7%;
+    --popover-foreground: 220 20% 95%;
+    
+    /* Primary - Electric Cyan */
+    --primary: 185 100% 50%;
+    --primary-foreground: 230 25% 5%;
+    
+    /* Secondary - Neon Magenta */
+    --secondary: 300 100% 60%;
+    --secondary-foreground: 0 0% 100%;
+    
+    /* Muted - Deep space gray */
+    --muted: 230 20% 15%;
+    --muted-foreground: 220 15% 55%;
+    
+    /* Accent - Golden spark */
+    --accent: 45 100% 55%;
+    --accent-foreground: 230 25% 5%;
+    
+    --destructive: 0 85% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 230 30% 20%;
+    --input: 230 25% 12%;
+    --ring: 185 100% 50%;
+    
+    /* Elite Chat Colors */
+    --chat-bg: 230 25% 4%;
+    --chat-header: 230 30% 7%;
+    --chat-surface: 230 25% 10%;
+    --chat-border: 230 40% 18%;
+    --chat-text: 220 20% 95%;
+    --chat-text-secondary: 220 15% 55%;
+    --chat-bubble-user: 185 100% 45%;
+    --chat-bubble-bot: 230 25% 12%;
+    --chat-accent: 300 100% 60%;
+
+    /* Premium Glow System */
+    --glow-primary: 185 100% 50%;
+    --glow-secondary: 300 100% 60%;
+    --glow-accent: 45 100% 55%;
+    --glow-success: 150 100% 45%;
+    --gradient-start: 185 100% 50%;
+    --gradient-mid: 260 100% 60%;
+    --gradient-end: 300 100% 60%;
+  }
+
+@layer base {
+  * {
+    @apply border-border;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    box-sizing: border-box;
+  }
+  
+  html {
+    background-color: #000;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    position: fixed;
+    overscroll-behavior: none;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    touch-action: manipulation;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    position: fixed;
+    overscroll-behavior: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  #root {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+  }
+
+  /* Better touch targets for mobile */
+  button, a, input, textarea {
+    touch-action: manipulation;
+  }
+}
+
+/* iPhone notch and safe area */
+@supports (padding: max(0px)) {
+  .safe-area-top {
+    padding-top: max(0px, env(safe-area-inset-top));
+  }
+  .safe-area-bottom {
+    padding-bottom: max(0px, env(safe-area-inset-bottom));
+  }
+  .safe-area-left {
+    padding-left: max(0px, env(safe-area-inset-left));
+  }
+  .safe-area-right {
+    padding-right: max(0px, env(safe-area-inset-right));
+  }
+}
+
+/* Custom scrollbar for chat */
+.overflow-y-auto::-webkit-scrollbar {
+  width: 4px;
+}
+
+.overflow-y-auto::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.overflow-y-auto::-webkit-scrollbar-thumb {
+  background: hsl(var(--chat-border));
+  border-radius: 2px;
+}
+
+.overflow-y-auto::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--chat-text-secondary));
+}
+
+/* Hide scrollbar on mobile for cleaner look */
+@media (max-width: 640px) {
+  .overflow-y-auto::-webkit-scrollbar {
+    display: none;
+  }
+  .overflow-y-auto {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Mobile input zoom prevention - 16px prevents iOS zoom */
+@media screen and (max-width: 768px) {
+  input, textarea, select {
+    font-size: 16px !important;
+  }
+}
+
+/* Smooth momentum scrolling on iOS */
+.overflow-y-auto {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Ensure proper viewport on all mobile browsers */
+@supports (height: 100dvh) {
+  .h-screen {
+    height: 100dvh;
+  }
+}
+
+/* ========== ELITE GAMIFIED THEME - WORLD CLASS EFFECTS ========== */
+
+/* Premium animated background */
+.theme-gamified .gamified-particles {
+  background: 
+    radial-gradient(ellipse at 20% 0%, hsl(var(--glow-primary) / 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 100%, hsl(var(--glow-secondary) / 0.12) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, hsl(var(--glow-accent) / 0.05) 0%, transparent 70%),
+    linear-gradient(180deg, hsl(var(--chat-bg)) 0%, hsl(230 30% 3%) 100%);
+}
+
+/* Animated grid overlay */
+.theme-gamified .gamified-grid::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(hsl(var(--glow-primary) / 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(var(--glow-primary) / 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+  pointer-events: none;
+}
+
+/* Premium glow effects */
+.theme-gamified .gamified-glow {
+  box-shadow: 
+    0 0 20px hsl(var(--glow-primary) / 0.4),
+    0 0 40px hsl(var(--glow-primary) / 0.2),
+    0 0 60px hsl(var(--glow-primary) / 0.1),
+    inset 0 1px 0 hsl(var(--chat-text) / 0.1);
+}
+
+.theme-gamified .gamified-glow-accent {
+  box-shadow: 
+    0 0 15px hsl(var(--glow-secondary) / 0.3),
+    0 0 30px hsl(var(--glow-secondary) / 0.15),
+    inset 0 1px 0 hsl(var(--chat-text) / 0.08);
+}
+
+/* Breathing glow animation for avatar */
+@keyframes avatar-breathe {
+  0%, 100% {
+    box-shadow: 
+      0 0 20px hsl(var(--glow-primary) / 0.5),
+      0 0 40px hsl(var(--glow-primary) / 0.3),
+      0 0 60px hsl(var(--glow-secondary) / 0.2);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 
+      0 0 30px hsl(var(--glow-primary) / 0.7),
+      0 0 60px hsl(var(--glow-primary) / 0.4),
+      0 0 80px hsl(var(--glow-secondary) / 0.3);
+    transform: scale(1.02);
+  }
+}
+
+.theme-gamified .gamified-avatar {
+  animation: avatar-breathe 3s ease-in-out infinite;
+  border: 2px solid transparent;
+  background: 
+    linear-gradient(hsl(var(--chat-bg)), hsl(var(--chat-bg))) padding-box,
+    linear-gradient(135deg, hsl(var(--glow-primary)), hsl(var(--glow-secondary)), hsl(var(--glow-accent))) border-box;
+}
+
+/* Rotating ring around avatar */
+@keyframes avatar-ring-rotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.theme-gamified .gamified-avatar-ring {
+  position: relative;
+}
+
+.theme-gamified .gamified-avatar-ring::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    hsl(var(--glow-primary)),
+    hsl(var(--glow-secondary)),
+    hsl(var(--glow-accent)),
+    hsl(var(--glow-primary))
+  );
+  animation: avatar-ring-rotate 4s linear infinite;
+  z-index: -1;
+}
+
+.theme-gamified .gamified-avatar-ring::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  background: hsl(var(--chat-header));
+  z-index: -1;
+}
+
+/* Premium pulse animation */
+@keyframes gamified-pulse {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 20px hsl(var(--glow-primary) / 0.4);
+  }
+  50% {
+    opacity: 0.9;
+    box-shadow: 0 0 35px hsl(var(--glow-primary) / 0.6);
+  }
+}
+
+.theme-gamified .gamified-pulse {
+  animation: gamified-pulse 2s ease-in-out infinite;
+}
+
+/* Electric shimmer effect */
+@keyframes gamified-shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.theme-gamified .gamified-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    hsl(var(--glow-primary) / 0.4) 25%,
+    hsl(var(--glow-secondary) / 0.4) 50%,
+    hsl(var(--glow-primary) / 0.4) 75%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: gamified-shimmer 2s linear infinite;
+}
+
+/* Smooth float animation */
+@keyframes gamified-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.theme-gamified .gamified-float {
+  animation: gamified-float 4s ease-in-out infinite;
+}
+
+/* Premium entrance animation */
+@keyframes gamified-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(15px) scale(0.96);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+.theme-gamified .gamified-enter {
+  animation: gamified-enter 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Gradient text effect */
+.theme-gamified .gamified-text {
+  background: linear-gradient(
+    135deg, 
+    hsl(var(--glow-primary)), 
+    hsl(var(--glow-secondary)),
+    hsl(var(--glow-accent))
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Premium button effects */
+.theme-gamified .gamified-button {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid hsl(var(--glow-primary) / 0.3);
+}
+
+.theme-gamified .gamified-button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, 
+    hsl(var(--glow-primary) / 0.2), 
+    hsl(var(--glow-secondary) / 0.2)
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.theme-gamified .gamified-button:hover::before {
+  opacity: 1;
+}
+
+.theme-gamified .gamified-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 
+    0 15px 40px hsl(var(--glow-primary) / 0.3),
+    0 5px 15px hsl(var(--glow-secondary) / 0.2);
+  border-color: hsl(var(--glow-primary) / 0.6);
+}
+
+/* Premium scrollbar */
+.theme-gamified .overflow-y-auto::-webkit-scrollbar {
+  width: 6px;
+}
+
+.theme-gamified .overflow-y-auto::-webkit-scrollbar-track {
+  background: hsl(var(--chat-bg));
+}
+
+.theme-gamified .overflow-y-auto::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, 
+    hsl(var(--glow-primary)), 
+    hsl(var(--glow-secondary))
+  );
+  border-radius: 6px;
+}
+
+/* Premium card styles */
+.theme-gamified .gamified-card {
+  background: linear-gradient(
+    135deg, 
+    hsl(var(--card)) 0%, 
+    hsl(230 25% 10%) 100%
+  );
+  border: 1px solid hsl(var(--glow-primary) / 0.2);
+  box-shadow: 
+    0 8px 32px hsl(var(--glow-primary) / 0.1),
+    0 2px 8px hsl(0 0% 0% / 0.3),
+    inset 0 1px 0 hsl(var(--chat-text) / 0.05);
+}
+
+/* Enhanced input focus */
+.theme-gamified input:focus,
+.theme-gamified textarea:focus {
+  border-color: hsl(var(--glow-primary));
+  box-shadow: 
+    0 0 0 3px hsl(var(--glow-primary) / 0.15),
+    0 0 20px hsl(var(--glow-primary) / 0.2);
+}
+
+/* Neon badge */
+.theme-gamified .gamified-badge {
+  background: linear-gradient(135deg, 
+    hsl(var(--glow-primary)), 
+    hsl(var(--glow-secondary))
+  );
+  box-shadow: 
+    0 4px 15px hsl(var(--glow-primary) / 0.5),
+    inset 0 1px 0 hsl(var(--chat-text) / 0.2);
+  text-shadow: 0 1px 2px hsl(0 0% 0% / 0.3);
+}
+
+/* Status indicator glow */
+@keyframes status-pulse {
+  0%, 100% { 
+    box-shadow: 0 0 0 0 hsl(var(--glow-success) / 0.7);
+  }
+  50% { 
+    box-shadow: 0 0 0 6px hsl(var(--glow-success) / 0);
+  }
+}
+
+.theme-gamified .gamified-status {
+  animation: status-pulse 2s ease-in-out infinite;
+}
+
+/* Message bubble special effects */
+.theme-gamified .gamified-bubble-user {
+  background: linear-gradient(
+    135deg,
+    hsl(var(--chat-bubble-user)) 0%,
+    hsl(190 100% 40%) 100%
+  );
+  box-shadow: 
+    0 4px 20px hsl(var(--glow-primary) / 0.3),
+    inset 0 1px 0 hsl(var(--chat-text) / 0.15);
+}
+
+.theme-gamified .gamified-bubble-bot {
+  background: linear-gradient(
+    135deg,
+    hsl(var(--chat-bubble-bot)) 0%,
+    hsl(230 30% 15%) 100%
+  );
+  border: 1px solid hsl(var(--glow-secondary) / 0.15);
+  box-shadow: 
+    0 4px 15px hsl(0 0% 0% / 0.3),
+    inset 0 1px 0 hsl(var(--chat-text) / 0.05);
+}
+
+/* Typing indicator glow */
+@keyframes typing-glow {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+.theme-gamified .gamified-typing span {
+  animation: typing-glow 1.4s ease-in-out infinite;
+  background: linear-gradient(135deg, 
+    hsl(var(--glow-primary)), 
+    hsl(var(--glow-secondary))
+  );
+}
+
+/* Header glassmorphism */
+.theme-gamified .gamified-header {
+  background: hsl(var(--chat-header) / 0.8);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid hsl(var(--glow-primary) / 0.1);
+}
+
+/* Sound wave animation for voice */
+@keyframes sound-wave-glow {
+  0%, 100% { 
+    height: 8px; 
+    background: hsl(var(--glow-primary));
+  }
+  50% { 
+    height: 20px; 
+    background: hsl(var(--glow-secondary));
+  }
+}
+
+.theme-gamified .gamified-sound-wave span {
+  animation: sound-wave-glow 0.5s ease-in-out infinite;
+}
+
+/* Electric border animation */
+@keyframes electric-border {
+  0%, 100% { 
+    border-color: hsl(var(--glow-primary) / 0.5);
+  }
+  33% { 
+    border-color: hsl(var(--glow-secondary) / 0.5);
+  }
+  66% { 
+    border-color: hsl(var(--glow-accent) / 0.5);
+  }
+}
+
+.theme-gamified .gamified-electric-border {
+  animation: electric-border 3s ease-in-out infinite;
+}
